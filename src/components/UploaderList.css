@@ -1,0 +1,71 @@
+.wx-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.wx-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--wx-padding);
+  border-bottom: var(--wx-border);
+}
+
+.wx-list {
+  overflow: auto;
+}
+
+.wx-row {
+  display: flex;
+  align-items: center;
+  gap: var(--wx-padding);
+  padding: var(--wx-padding);
+  border-bottom: var(--wx-border);
+}
+
+.wx-name {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wx-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--wx-icon-size);
+  height: var(--wx-icon-size);
+  font-size: var(--wx-icon-size);
+  line-height: 1;
+  border-radius: var(--wx-border-radius);
+  color: var(--wx-icon-color);
+  cursor: pointer;
+}
+
+.wx-icon:before {
+  display: block;
+}
+
+.wx-icon:hover {
+  background-color: var(--wx-background-hover);
+}
+
+.wx-row:hover .wxi-close {
+  display: flex;
+}
+
+.wx-row:hover .wxi-check,
+.wx-row:hover .wxi-alert {
+  display: none;
+}
+
+.wx-row .wxi-close {
+  display: none;
+}
+
+.wxi-check,
+.wxi-alert {
+  display: flex;
+}

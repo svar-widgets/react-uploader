@@ -1,0 +1,37 @@
+.wx-label {
+  display: flex;
+  align-items: center;
+}
+
+.wx-label.wx-active:not(.wx-disabled) .wx-dropzone {
+  background-color: var(--wx-background-alt);
+}
+
+.wx-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.wx-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--wx-padding);
+  border: var(--wx-input-border);
+  border-style: dashed;
+  border-radius: var(--wx-input-border-radius);
+  background: var(--wx-uploader-background);
+}
+
+.wx-label:not(.wx-disabled) .wx-action {
+  cursor: pointer;
+  color: var(--wx-color-link);
+  text-decoration: underline;
+}
+
+.wx-label.wx-disabled .wx-dropzone {
+  background: var(--wx-color-disabled);
+  color: var(--wx-color-font-disabled);
+}

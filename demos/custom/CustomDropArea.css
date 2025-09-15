@@ -1,0 +1,19 @@
+.area.wx-nofmG3Rx {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	padding: 10px;
+	border: 1px #785bef;
+	border-style: dashed;
+	border-radius: 3px;
+	background: #eaedf5;
+	color: #2c2f3c;
+}
+.area.wx-nofmG3Rx.active {
+	background: #785bef;
+	color: #eaedf5;
+}
+.block.wx-nofmG3Rx pre {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
