@@ -16,6 +16,7 @@ To use the uploader, simply import the package and include the component in to .
 
 ```jsx
 	import { Uploader, UploaderList, useUploaderState } from "@svar-ui/react-uploader";
+    import "@svar-ui/react-uploader/style.css";
 
     function MyComponent(){
 	    const uploadURL = "http://localhost:3000/data";
