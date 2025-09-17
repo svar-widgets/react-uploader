@@ -1,5 +1,5 @@
 <div align="center">
-	
+
 # SVAR React Uploader
 
 [![npm](https://img.shields.io/npm/v/@svar-ui/react-uploader.svg)](https://www.npmjs.com/package/@svar-ui/react-uploader)
@@ -16,7 +16,7 @@ To use the uploader, simply import the package and include the component in to .
 
 ```jsx
 	import { Uploader, UploaderList, useUploaderState } from "@svar-ui/react-uploader";
-    import "@svar-ui/react-uploader/style.css";
+  import "@svar-ui/react-uploader/all.css";
 
     function MyComponent(){
 	    const uploadURL = "http://localhost:3000/data";
