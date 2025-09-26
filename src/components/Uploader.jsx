@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useContext, useState } from 'react';
+import { useRef, useEffect, useContext, useState } from 'react';
 import { useUploaderState } from './UploaderState';
 import { context } from '@svar-ui/react-core';
 import { defaultLocale } from './helpers';
@@ -6,21 +6,6 @@ import './Uploader.css';
 
 // Simple uid generator function
 const uid = () => Math.random().toString(36).substr(2, 9);
-
-// Default English locale
-const en = {
-  uploader: {
-    'Drop files here or': 'Drop files here or',
-    'select files': 'select files',
-    B: 'B',
-    KB: 'KB',
-    MB: 'MB',
-    GB: 'GB',
-    TB: 'TB',
-    PB: 'PB',
-    EB: 'EB',
-  },
-};
 
 const Uploader = ({
   data,
@@ -39,7 +24,8 @@ const Uploader = ({
   const [lastCtx, setLastCtx] = useState({});
 
   // Use provided data or create new state
-  const uploaderState = data || useUploaderState();
+  const ownState = useUploaderState();
+  const uploaderState = data || ownState;
 
   // Get locale context or create default
   const localeContext = useContext(context.i18n);
@@ -58,71 +44,6 @@ const Uploader = ({
       return uploaderState.droparea(dropzoneRef.current);
     }
   }, [apiOnly, disabled, dropzoneRef]);
-
-  // React to signal changes
-  useEffect(() => {
-    if (uploaderState.signal) {
-      const [name, ctx, ev] = uploaderState.signal;
-      setLastCtx(ctx);
-
-      if (name === 'click') {
-        open();
-      } else if (name === 'drop') {
-        drop(ev, ctx);
-      }
-
-      // Clear signal after handling
-      uploaderState.setSignal(null);
-    }
-  }, [uploaderState.signal]);
-
-  const add = (ev) => {
-    const files = Array.from(ev.target.files);
-    files.forEach((f) => addFile(f));
-  };
-
-  const drop = (ev, ctx) => {
-    const items = Array.from(ev.dataTransfer.items);
-    items.forEach((item) => {
-      const entry = item.webkitGetAsEntry();
-      if (entry) flatten(entry, '', ctx);
-    });
-  };
-
-  const flatten = (item, path, ctx) => {
-    if (item.isFile) {
-      item.file((file) => {
-        addFile(file, ctx);
-      });
-    } else if (item.isDirectory) {
-      const dir = item.createReader();
-      dir.readEntries((files) => {
-        files.forEach((file) => {
-          flatten(file, path + file.name + '/', ctx);
-        });
-      });
-    }
-  };
-
-  const addFile = (file, ctx) => {
-    const obj = {
-      ...(ctx || lastCtx),
-      id: uid(),
-      status: 'client',
-      name: file.name,
-      file,
-    };
-
-    if (obj.selected) obj.selected(obj);
-    if (onChange) onChange(obj);
-
-    uploaderState.addFile(obj, multiple);
-
-    upload(obj);
-    if (inputRef.current) {
-      inputRef.current.value = '';
-    }
-  };
 
   const defaultUploader = (obj) => {
     const formData = new FormData();
@@ -145,6 +66,16 @@ const Uploader = ({
       });
   };
 
+  const updateData = (id, result) => {
+    const file = uploaderState.updateFile(id, result);
+
+    const res = { ...file, status: uploaderState.getState() };
+    if (file && file.uploaded) file.uploaded(res);
+    if (onUpload) onUpload(res);
+
+    if (file.temp) uploaderState.deleteFile(file.id);
+  };
+
   const upload = (obj) => {
     if (!obj) return;
 
@@ -163,14 +94,52 @@ const Uploader = ({
     );
   };
 
-  const updateData = (id, result) => {
-    const file = uploaderState.updateFile(id, result);
+  const addFile = (file, ctx) => {
+    const obj = {
+      ...(ctx || lastCtx),
+      id: uid(),
+      status: 'client',
+      name: file.name,
+      file,
+    };
 
-    const res = { ...file, status: uploaderState.getState() };
-    if (file && file.uploaded) file.uploaded(res);
-    if (onUpload) onUpload(res);
+    if (obj.selected) obj.selected(obj);
+    if (onChange) onChange(obj);
 
-    if (file.temp) uploaderState.deleteFile(file.id);
+    uploaderState.addFile(obj, multiple);
+
+    upload(obj);
+    if (inputRef.current) {
+      inputRef.current.value = '';
+    }
+  };
+
+  const flatten = (item, path, ctx) => {
+    if (item.isFile) {
+      item.file((file) => {
+        addFile(file, ctx);
+      });
+    } else if (item.isDirectory) {
+      const dir = item.createReader();
+      dir.readEntries((files) => {
+        files.forEach((file) => {
+          flatten(file, path + file.name + '/', ctx);
+        });
+      });
+    }
+  };
+
+  const add = (ev) => {
+    const files = Array.from(ev.target.files);
+    files.forEach((f) => addFile(f));
+  };
+
+  const drop = (ev, ctx) => {
+    const items = Array.from(ev.dataTransfer.items);
+    items.forEach((item) => {
+      const entry = item.webkitGetAsEntry();
+      if (entry) flatten(entry, '', ctx);
+    });
   };
 
   const open = () => {
@@ -178,6 +147,23 @@ const Uploader = ({
       inputRef.current.click();
     }
   };
+
+  // React to signal changes
+  useEffect(() => {
+    if (uploaderState.signal) {
+      const [name, ctx, ev] = uploaderState.signal;
+      setLastCtx(ctx);
+
+      if (name === 'click') {
+        open();
+      } else if (name === 'drop') {
+        drop(ev, ctx);
+      }
+
+      // Clear signal after handling
+      uploaderState.setSignal(null);
+    }
+  }, [uploaderState.signal]);
 
   if (apiOnly) {
     return (

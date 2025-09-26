@@ -1,15 +1,15 @@
-import { Uploader, UploaderList, useUploaderState } from "../../src/index";
+import { Uploader, UploaderList, useUploaderState } from '../../src/index';
 
-export default function BasicInit(props) {
+export default function BasicInit() {
   const data = useUploaderState();
   const state2 = useUploaderState();
   const state3 = useUploaderState([
-        { id: "1", name: "file1.txt", status: "server", file: { size: 1024 } },
-        { id: "2", name: "file2.txt", status: "server", file: { size: 2048 } },
-        { id: "3", name: "file3.txt", status: "server", file: { size: 3072 } }
-      ]);
+    { id: '1', name: 'file1.txt', status: 'server', file: { size: 1024 } },
+    { id: '2', name: 'file2.txt', status: 'server', file: { size: 2048 } },
+    { id: '3', name: 'file3.txt', status: 'server', file: { size: 3072 } },
+  ]);
 
-  const uploadURL = "http://localhost:3000/data";
+  const uploadURL = 'http://localhost:3000/data';
 
   function handleUpload(ev) {
     console.log(ev);

@@ -1,17 +1,16 @@
-import { useState } from "react";
-import { Button } from "@svar-ui/react-core";
-import { Uploader, useUploaderState } from "../../src/index";
-import CustomButton from "../custom/CustomButton.jsx";
+import { Button } from '@svar-ui/react-core';
+import { Uploader, useUploaderState } from '../../src/index';
+import CustomButton from '../custom/CustomButton.jsx';
 
-export default function OpenAPI(props) {
+export default function OpenAPI() {
   const data = useUploaderState();
 
   // fake backend
   const uploadURL = (file) => {
     return Promise.resolve({
       ...file,
-      status: "server",
-      url: "http://some.com/files/" + file.id,
+      status: 'server',
+      url: 'http://some.com/files/' + file.id,
     });
   };
 
@@ -28,7 +27,12 @@ export default function OpenAPI(props) {
 
       <h4>Uploader API (used from the same component)</h4>
       <div className="wx-OMlwunsp demo">
-        <Uploader multiple={false} uploadURL={uploadURL} data={data} apiOnly={apiOnly} />
+        <Uploader
+          multiple={false}
+          uploadURL={uploadURL}
+          data={data}
+          apiOnly={apiOnly}
+        />
         <Button onClick={() => data.open()}>Select file</Button>
         <div>
           {data.files.map((row, i) => (

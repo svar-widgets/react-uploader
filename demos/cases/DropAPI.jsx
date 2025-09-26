@@ -1,14 +1,13 @@
-import { Uploader, UploaderList, useUploaderState } from "../../src/index";
-import CustomDropArea from "../custom/CustomDropArea.jsx";
+import { Uploader, useUploaderState } from '../../src/index';
+import CustomDropArea from '../custom/CustomDropArea.jsx';
 
 export default function DropAPI() {
   const uploadURL = (file) => {
-      return Promise.resolve({
-        ...file,
-          status: "server",
-          url: "http://some.com/files/" + file.id,
-        });
-    
+    return Promise.resolve({
+      ...file,
+      status: 'server',
+      url: 'http://some.com/files/' + file.id,
+    });
   };
 
   const apiOnly = true;

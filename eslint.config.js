@@ -25,6 +25,9 @@ export default [
         clearTimeout: 'readonly',
         requestAnimationFrame: 'readonly',
         ResizeObserver: 'readonly',
+        FileReader: 'readonly',
+        fetch: 'readonly',
+        FormData: 'readonly',
       },
     },
     plugins: {

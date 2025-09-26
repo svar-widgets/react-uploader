@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import { useUploaderState } from './UploaderState';
 import { context } from '@svar-ui/react-core';
 
@@ -6,7 +6,8 @@ import './UploaderList.css';
 
 const UploaderList = ({ data }) => {
   // Use provided data or create new state
-  const uploaderState = data || useUploaderState();
+  const ownState = useUploaderState();
+  const uploaderState = data || ownState;
 
   // Get locale context
   const localeContext = useContext(context.i18n);
