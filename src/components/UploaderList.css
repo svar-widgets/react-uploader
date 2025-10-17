@@ -1,10 +1,10 @@
-.wx-layout {
+.wx-LT1A8tb8.wx-layout {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-.wx-header {
+.wx-LT1A8tb8.wx-header {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -12,11 +12,11 @@
   border-bottom: var(--wx-border);
 }
 
-.wx-list {
+.wx-LT1A8tb8.wx-list {
   overflow: auto;
 }
 
-.wx-row {
+.wx-LT1A8tb8.wx-row {
   display: flex;
   align-items: center;
   gap: var(--wx-padding);
@@ -24,14 +24,14 @@
   border-bottom: var(--wx-border);
 }
 
-.wx-name {
+.wx-LT1A8tb8.wx-name {
   flex: 1;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.wx-icon {
+.wx-LT1A8tb8.wx-icon {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -44,28 +44,28 @@
   cursor: pointer;
 }
 
-.wx-icon:before {
+.wx-LT1A8tb8.wx-icon:before {
   display: block;
 }
 
-.wx-icon:hover {
+.wx-LT1A8tb8.wx-icon:hover {
   background-color: var(--wx-background-hover);
 }
 
-.wx-row:hover .wxi-close {
+.wx-LT1A8tb8.wx-row:hover .wxi-close {
   display: flex;
 }
 
-.wx-row:hover .wxi-check,
-.wx-row:hover .wxi-alert {
+.wx-LT1A8tb8.wx-row:hover .wxi-check,
+.wx-LT1A8tb8.wx-row:hover .wxi-alert {
   display: none;
 }
 
-.wx-row .wxi-close {
+.wx-LT1A8tb8.wx-row .wxi-close {
   display: none;
 }
 
-.wxi-check,
-.wxi-alert {
+.wx-LT1A8tb8.wxi-check,
+.wx-LT1A8tb8.wxi-alert {
   display: flex;
 }

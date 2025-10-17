@@ -170,7 +170,7 @@ const Uploader = ({
       <>
         <input
           type="file"
-          className="wx-input"
+          className="wx-at1A8tb8 wx-input"
           ref={inputRef}
           onChange={add}
           accept={accept}
@@ -184,12 +184,12 @@ const Uploader = ({
 
   return (
     <div
-      className={`wx-label ${uploaderState.drag ? 'wx-active' : ''} ${disabled ? 'wx-disabled' : ''}`}
+      className={`wx-at1A8tb8 wx-label ${uploaderState.drag ? 'wx-active' : ''} ${disabled ? 'wx-disabled' : ''}`}
       ref={dropzoneRef}
     >
       <input
         type="file"
-        className="wx-input"
+        className="wx-at1A8tb8 wx-input"
         ref={inputRef}
         onChange={add}
         accept={accept}
@@ -199,10 +199,10 @@ const Uploader = ({
       {children ? (
         children
       ) : (
-        <div className="wx-dropzone">
+        <div className="wx-at1A8tb8 wx-dropzone">
           <span>
             {_('Drop files here or')}{' '}
-            <span className="wx-action" onClick={open}>
+            <span className="wx-at1A8tb8 wx-action" onClick={open}>
               {_('select files')}
             </span>
           </span>

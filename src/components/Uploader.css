@@ -1,20 +1,20 @@
-.wx-label {
+.wx-at1A8tb8.wx-label {
   display: flex;
   align-items: center;
 }
 
-.wx-label.wx-active:not(.wx-disabled) .wx-dropzone {
+.wx-at1A8tb8.wx-label.wx-active:not(.wx-disabled) .wx-at1A8tb8.wx-dropzone {
   background-color: var(--wx-background-alt);
 }
 
-.wx-input {
+.wx-at1A8tb8.wx-input {
   position: absolute;
   width: 0;
   height: 0;
   opacity: 0;
 }
 
-.wx-dropzone {
+.wx-at1A8tb8.wx-dropzone {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -25,13 +25,13 @@
   background: var(--wx-uploader-background);
 }
 
-.wx-label:not(.wx-disabled) .wx-action {
+.wx-at1A8tb8.wx-label:not(.wx-disabled) .wx-at1A8tb8.wx-action {
   cursor: pointer;
   color: var(--wx-color-link);
   text-decoration: underline;
 }
 
-.wx-label.wx-disabled .wx-dropzone {
+.wx-at1A8tb8.wx-label.wx-disabled .wx-at1A8tb8.wx-dropzone {
   background: var(--wx-color-disabled);
   color: var(--wx-color-font-disabled);
 }

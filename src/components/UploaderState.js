@@ -53,6 +53,7 @@ class UploaderStateCore {
       this.setDrag(false);
       this.setSignal(['drop', ctx, ev]);
       if (ctx.dragLeave) ctx.dragLeave();
+      if (ctx.drop) ctx.drop();
     };
 
     node.addEventListener('dragenter', handleDragEnter);

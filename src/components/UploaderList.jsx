@@ -29,39 +29,39 @@ const UploaderList = ({ data }) => {
   }
 
   return (
-    <div className="wx-layout">
-      <div className="wx-header">
+    <div className="wx-LT1A8tb8 wx-layout">
+      <div className="wx-LT1A8tb8 wx-header">
         <i
-          className="wx-icon wxi-close"
+          className="wx-LT1A8tb8 wx-icon wxi-close"
           onClick={() => uploaderState.deleteAll()}
         ></i>
       </div>
-      <div className="wx-list">
+      <div className="wx-LT1A8tb8 wx-list">
         {uploaderState.files.map((obj) => (
-          <div key={obj.id} className="wx-row">
-            <div className="wx-file-icon"></div>
-            <div className="wx-name">{obj.name}</div>
+          <div key={obj.id} className="wx-LT1A8tb8 wx-row">
+            <div className="wx-LT1A8tb8 wx-file-icon"></div>
+            <div className="wx-LT1A8tb8 wx-name">{obj.name}</div>
             {obj.file && (
-              <div className="wx-size">{formatSize(obj.file.size)}</div>
+              <div className="wx-LT1A8tb8 wx-size">{formatSize(obj.file.size)}</div>
             )}
-            <div className="wx-controls">
+            <div className="wx-LT1A8tb8 wx-controls">
               {obj.status === 'client' && (
-                <i className="wx-icon wxi-spin wxi-loading"></i>
+                <i className="wx-LT1A8tb8 wx-icon wxi-spin wxi-loading"></i>
               )}
               {obj.status === 'error' && (
                 <>
-                  <i className="wx-icon wxi-alert"></i>
+                  <i className="wx-LT1A8tb8 wx-icon wxi-alert"></i>
                   <i
-                    className="wx-icon wxi-close"
+                    className="wx-LT1A8tb8 wx-icon wxi-close"
                     onClick={() => uploaderState.deleteFile(obj.id)}
                   ></i>
                 </>
               )}
               {(!obj.status || obj.status === 'server') && (
                 <>
-                  <i className="wx-icon wxi-check"></i>
+                  <i className="wx-LT1A8tb8 wx-icon wxi-check"></i>
                   <i
-                    className="wx-icon wxi-close"
+                    className="wx-LT1A8tb8 wx-icon wxi-close"
                     onClick={() => uploaderState.deleteFile(obj.id)}
                   ></i>
                 </>
