@@ -1,6 +1,8 @@
 import { useContext } from 'react';
 import { useUploaderState } from './UploaderState';
 import { context } from '@svar-ui/react-core';
+import { locale } from '@svar-ui/lib-dom';
+import { en } from '@svar-ui/uploader-locales';
 
 import './UploaderList.css';
 
@@ -9,9 +11,9 @@ const UploaderList = ({ data }) => {
   const ownState = useUploaderState();
   const uploaderState = data || ownState;
 
-  // Get locale context
+  // Get locale context, fall back to built-in English locale if none provided
   const localeContext = useContext(context.i18n);
-  const _ = localeContext ? localeContext.getGroup('uploader') : (key) => key;
+  const _ = (localeContext || locale(en)).getGroup('uploader');
 
   const fileSize = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB'];
 

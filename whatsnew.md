@@ -1,0 +1,19 @@
+## 2.5.0
+
+- Using React Core v2.5.0
+
+## 2.4.0
+
+- Using React Core v2.4.0
+
+## 2.3.0
+
+### New features
+
+- TypeScript definitions
+
+## 2.2.0
+
+### Initial features
+
+Provides all the same functionality as Svelte Uploader 2.2.0
