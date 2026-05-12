@@ -51,10 +51,10 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "@svar-ui/core-locales": "2.5.0",
-    "@svar-ui/lib-dom": "0.12.1",
-    "@svar-ui/react-core": "2.5.0",
-    "@svar-ui/uploader-locales": "2.5.0"
+    "@svar-ui/core-locales": "2.5.3",
+    "@svar-ui/lib-dom": "0.12.2",
+    "@svar-ui/react-core": "2.5.1",
+    "@svar-ui/uploader-locales": "2.5.3"
   },
   "homepage": "https://svar.dev/react/core/",
   "repository": {
