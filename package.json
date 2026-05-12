@@ -1,6 +1,6 @@
 {
   "name": "@svar-ui/react-uploader",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "Lightweight React file upload component with drag-and-drop support",
   "productTag": "uploader",
   "type": "module",
