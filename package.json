@@ -1,6 +1,6 @@
 {
   "name": "@svar-ui/react-uploader",
-  "version": "2.6.1",
+  "version": "2.6.2",
   "description": "Lightweight React file upload component with drag-and-drop support",
   "productTag": "uploader",
   "type": "module",
@@ -51,10 +51,10 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "@svar-ui/core-locales": "2.6.1",
-    "@svar-ui/lib-dom": "0.14.0",
-    "@svar-ui/react-core": "2.6.1",
-    "@svar-ui/uploader-locales": "2.6.1"
+    "@svar-ui/core-locales": "2.6.2",
+    "@svar-ui/lib-dom": "0.14.2",
+    "@svar-ui/react-core": "2.6.2",
+    "@svar-ui/uploader-locales": "2.6.2"
   },
   "homepage": "https://svar.dev/react/core/",
   "repository": {
