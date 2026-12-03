@@ -71,7 +71,7 @@ const Uploader = ({
 
     const res = { ...file, status: uploaderState.getState() };
     if (file && file.uploaded) file.uploaded(res);
-    if (onUpload) onUpload(res);
+    onUpload?.(res);
 
     if (file.temp) uploaderState.deleteFile(file.id);
   };
@@ -104,7 +104,7 @@ const Uploader = ({
     };
 
     if (obj.selected) obj.selected(obj);
-    if (onChange) onChange(obj);
+    onChange?.(obj);
 
     uploaderState.addFile(obj, multiple);
 
@@ -130,12 +130,12 @@ const Uploader = ({
   };
 
   const add = (ev) => {
-    const files = Array.from(ev.target.files);
+    const files = Array.from(ev.target.files ?? []);
     files.forEach((f) => addFile(f));
   };
 
   const drop = (ev, ctx) => {
-    const items = Array.from(ev.dataTransfer.items);
+    const items = Array.from(ev.dataTransfer?.items ?? []);
     items.forEach((item) => {
       const entry = item.webkitGetAsEntry();
       if (entry) flatten(entry, '', ctx);
